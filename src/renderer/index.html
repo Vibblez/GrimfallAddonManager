@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com;">
+  <title>Grimfall Addon Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-title">
+        <h1>Grimfall Addon Manager</h1>
+        <span id="app-version" class="version-badge">v1.0.0</span>
+      </div>
+      <div class="header-actions">
+        <button id="check-updates-btn" class="btn btn-secondary">
+          <span class="icon">↻</span> Check for Updates
+        </button>
+        <button id="settings-btn" class="btn btn-icon" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-tab="addons">
+            <span class="icon">📦</span> Addons
+          </button>
+          <button class="nav-tab" data-tab="repos">
+            <span class="icon">🔗</span> Repositories
+          </button>
+          <button class="nav-tab" data-tab="settings">
+            <span class="icon">⚙</span> Settings
+          </button>
+        </nav>
+
+        <!-- Path Configuration -->
+        <div class="path-config">
+          <label>Grimfall Path</label>
+          <div class="path-display" id="current-path">
+            <span class="path-text">Not configured</span>
+          </div>
+          <button id="set-path-btn" class="btn btn-small">Set Path</button>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <section class="content-area">
+        <!-- Addons Tab -->
+        <div class="tab-content active" id="tab-addons">
+          <div class="tab-header">
+            <h2>Installed Addons</h2>
+            <button id="refresh-addons-btn" class="btn btn-secondary btn-small">Refresh</button>
+          </div>
+          <div class="addon-list" id="addon-list">
+            <div class="empty-state">
+              <p>No addons found. Set the Grimfall path to scan for addons.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repositories Tab -->
+        <div class="tab-content" id="tab-repos">
+          <div class="tab-header">
+            <h2>Monitored Repositories</h2>
+            <button id="add-repo-btn" class="btn btn-primary btn-small">+ Add Repository</button>
+          </div>
+          <div class="repo-list" id="repo-list">
+            <div class="empty-state">
+              <p>No repositories monitored. Add a GitHub repo to track updates.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="tab-settings">
+          <div class="tab-header">
+            <h2>Settings</h2>
+          </div>
+          <div class="settings-form">
+            <div class="setting-group">
+              <label>Update Repository (Self-Update)</label>
+              <input type="text" id="update-repo-input" placeholder="https://github.com/owner/repo">
+              <button id="save-update-repo-btn" class="btn btn-small">Save</button>
+            </div>
+            <div class="setting-group">
+              <label>Auto-check for updates on startup</label>
+              <input type="checkbox" id="auto-check-checkbox" checked>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+      <span id="status-message">Ready</span>
+      <span id="update-status"></span>
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="path-modal">
+    <div class="modal-content">
+      <h3>Set Grimfall Path</h3>
+      <p>Select the folder containing your Grimfall installation's Interface\AddOns folder.</p>
+      <div class="modal-input">
+        <input type="text" id="path-input" placeholder="C:\Path\To\Grimfall">
+        <button id="browse-path-btn" class="btn btn-secondary">Browse</button>
+      </div>
+      <div class="modal-actions">
+        <button id="detect-path-btn" class="btn btn-secondary">Auto-Detect</button>
+        <button id="save-path-btn" class="btn btn-primary">Save</button>
+        <button id="cancel-path-btn" class="btn btn-text">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="repo-modal">
+    <div class="modal-content">
+      <h3>Add Repository</h3>
+      <p>Enter the GitHub repository URL to monitor for updates.</p>
+      <div class="modal-input">
+        <input type="text" id="repo-input" placeholder="https://github.com/owner/repo">
+      </div>
+      <div class="modal-actions">
+        <button id="save-repo-btn" class="btn btn-primary">Add</button>
+        <button id="cancel-repo-btn" class="btn btn-text">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="update-modal">
+    <div class="modal-content">
+      <h3>Update Available</h3>
+      <p id="update-message">A new version is available.</p>
+      <div class="modal-actions">
+        <button id="download-update-btn" class="btn btn-primary">Download Update</button>
+        <button id="close-update-btn" class="btn btn-text">Later</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/app.js"></script>
+</body>
+</html>
